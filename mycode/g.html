@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简易灯箱画廊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        
+        div {
+            width: 800px;
+            height: 600px;
+            background-color: rgb(110, 196, 167);
+            margin: 0 auto;
+            text-align: center;
+            border: 1px solid rgb(110, 196, 167);
+        }
+
+        h1 {
+            margin-top: 30px;
+            margin-bottom: 10px;
+            color: #ffffff; 
+        }
+
+        .top-line {
+            border: none;
+            height: 3px;
+            background-color: red;
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        img {
+            width: 100px;
+            height: 70px; 
+            object-fit: cover; 
+            vertical-align: middle; 
+            margin-top: 5px;
+        }
+
+        ul li {
+            height: 90px;
+            list-style: none;
+            display: inline-block;
+            margin: 0 5px;
+            text-align: center;
+        }
+
+   
+        ul li a {
+            text-decoration: none;
+            color: #0000ff;
+            font-size: 14px;
+        }
+
+        ul li a:hover {
+            border-bottom: 3px solid red;
+        }
+
+        marquee {
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+ 
+        iframe {
+            background-color: #fff;
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <h1>灯箱画廊</h1>
+        <hr class="top-line">
+        
+        <marquee behavior="alternate" direction="" scrollamount="5" onmouseover="this.stop()" onmouseout="this.start()">
+            <ul>
+                
+                <li><a href="mycode/t1.jpg" target="bigpic"><span>T1</span><br><img src="mycode/t1.jpg" alt=""></a></li>
+                <li><a href="mycode/t2.jpg" target="bigpic"><span>T2</span><br><img src="mycode/t2.jpg" alt=""></a></li>
+                <li><a href="mycode/t3.jpg" target="bigpic"><span>T3</span><br><img src="mycode/t3.jpg" alt=""></a></li>
+                <li><a href="mycode/t4.jpg" target="bigpic"><span>T4</span><br><img src="mycode/t4.jpg" alt=""></a></li>
+                <li><a href="mycode/t5.jpg" target="bigpic"><span>T5</span><br><img src="mycode/t5.jpg" alt=""></a></li>
+                <li><a href="mycode/t6.jpg" target="bigpic"><span>T6</span><br><img src="mycode/t6.jpg" alt=""></a></li>
+                <li><a href="mycode/t7.jpg" target="bigpic"><span>T7</span><br><img src="mycode/t7.jpg" alt=""></a></li>
+            </ul>
+        </marquee> 
+        <iframe src="" frameborder="0" name="bigpic" width="640px" height="360px"></iframe>
+    </div>
+
+</body>
+</html>

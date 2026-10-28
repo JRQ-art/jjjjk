@@ -1,0 +1,117 @@
+/* ============================================
+   全局样式重置
+   ============================================ */
+* {
+    margin: 0;      /* 清除默认外边距 */
+    padding: 0;     /* 清除默认内边距 */
+    box-sizing: border-box; /* 盒模型包含内边距与边框 */
+}
+
+body {
+    /* 使用 Flex 实现卡片水平垂直居中 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;          /* 撑满视口高度 */
+    background: linear-gradient(135deg, #f5f7fa 0%, #e6eaf0 100%); /* 柔和的渐变背景 */
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: #333;
+}
+
+/* ============================================
+   名片卡片样式
+   ============================================ */
+.card {
+    width: 340px;               /* 卡片固定宽度 */
+    background: #ffffff;        /* 白色卡片背景 */
+    border-radius: 12px;        /* 12px 圆角 */
+    box-shadow:                /* 柔和阴影：多层叠加营造层次感 */
+        0 6px 20px rgba(0, 0, 0, 0.08),
+        0 2px 6px  rgba(0, 0, 0, 0.04);
+    padding: 32px 28px 24px;    /* 上/左右/下 内边距 */
+    text-align: center;         /* 内容水平居中 */
+    /* 悬停时的上浮过渡动画：transform 与 box-shadow 均平滑过渡 0.3 秒 */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 鼠标悬停：卡片轻微上浮（向上平移 8px）并加深阴影 */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.15),
+        0 4px 10px  rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================
+   圆形头像
+   ============================================ */
+.avatar {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;             /* 居中 */
+    /* 用 border-radius 50% 将头像裁切为圆形 */
+    border-radius: 50%;
+    overflow: hidden;           /* 超出圆形的部分隐藏 */
+    border: 3px solid #e8e8e8;  /* 浅灰色细边框 */
+    background: linear-gradient(135deg, #66b3ff, #3399ff); /* 兜底色：图片加载失败时仍为圆形渐变头像 */
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;          /* 图片按比例填充，避免拉伸变形 */
+}
+
+/* ============================================
+   个人信息（姓名 + 职位）
+   ============================================ */
+.info {
+    margin-top: 18px;
+}
+
+.name {
+    font-size: 24px;            /* 姓名字号 */
+    font-weight: 700;           /* 加粗 */
+    color: #2b2b2b;
+}
+
+.position {
+    font-size: 14px;
+    color: #8a8a8a;             /* 灰色弱化职位 */
+    margin-top: 6px;
+    letter-spacing: 1px;        /* 字间距，增强简约感 */
+}
+
+/* ============================================
+   联系方式
+   ============================================ */
+.contact {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid #eeeeee; /* 用细分割线隔开联系区 */
+}
+
+.contact-item {
+    display: flex;              /* 图标与文字并排 */
+    align-items: center;
+    justify-content: center;    /* 水平居中 */
+    gap: 8px;                   /* 图标与文本间距 */
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* 联系方式之间的间距 */
+.contact-item + .contact-item {
+    margin-top: 8px;
+}
+
+/* ============================================
+   响应式：小屏设备适当缩放卡片
+   ============================================ */
+@media (max-width: 380px) {
+    .card {
+        width: 90%;            /* 小屏下改为相对宽度 */
+        padding: 24px 20px 20px;
+    }
+}

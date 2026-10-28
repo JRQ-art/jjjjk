@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简易灯箱画廊（TI-T7）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #e8f4ef;
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+        }
+
+        /* 整体容器 */
+        .gallery {
+            width: 960px;
+            max-width: 96vw;
+            margin: 30px auto;
+            background: linear-gradient(160deg, #45c99a, #2eab7f);
+            border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+            padding: 28px 24px 34px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 28px;
+            letter-spacing: 6px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, .15);
+        }
+
+        h1 small {
+            font-size: 14px;
+            letter-spacing: 1px;
+            opacity: .85;
+        }
+
+        /* 标题下方的红线 */
+        .red-line {
+            border: none;
+            height: 3px;
+            width: 88%;
+            margin: 14px auto 22px;
+            background: #d51f1f;
+            border-radius: 2px;
+        }
+
+        /* ============ 滚动播放区域 ============ */
+        .strip {
+            position: relative;
+            overflow: hidden;
+            padding: 8px 0 12px;
+        }
+
+        /* 左右渐隐遮罩 */
+        .strip::before,
+        .strip::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 60px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .strip::before { left: 0; background: linear-gradient(to right, #45c99a, transparent); }
+        .strip::after { right: 0; background: linear-gradient(to left, #45c99a, transparent); }
+
+        .track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+        }
+
+        /* 单个缩略图卡片 */
+        .thumb {
+            flex: 0 0 150px;
+            margin: 0 6px;
+            padding: 6px 6px 8px;
+            background: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, .12);
+            transition: transform .25s, box-shadow .25s, border-color .25s;
+            border: 3px solid transparent;
+            user-select: none;
+        }
+
+        .thumb span {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #1c5fd0;
+            margin-bottom: 4px;
+        }
+
+        .thumb img {
+            display: block;
+            width: 138px;
+            height: 96px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .thumb:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, .2);
+        }
+
+        /* 当前播放的缩略图高亮 */
+        .thumb.active {
+            border-color: #d51f1f;
+            box-shadow: 0 0 0 2px #d51f1f, 0 8px 16px rgba(0, 0, 0, .2);
+        }
+
+        /* ============ 控制按钮 ============ */
+        .controls {
+            margin: 6px 0 4px;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            align-items: center;
+        }
+        .controls button {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .85);
+            color: #1c5fd0;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, .15);
+            transition: transform .2s, background .2s;
+        }
+        .controls button:hover {
+            transform: scale(1.12);
+            background: #fff;
+        }
+        .controls .status {
+            color: #fff;
+            font-size: 13px;
+            min-width: 110px;
+        }
+
+        /* ============ 下方大图展示区 ============ */
+        .big-wrap {
+            width: 760px;
+            max-width: 92%;
+            height: 440px;
+            margin: 10px auto 0;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .2), inset 0 0 0 4px #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: opacity .45s ease;
+        }
+        .big-wrap img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .caption {
+            color: #fff;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        .caption b {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gallery">
+        <h1>简易灯箱画廊 <small>TI-T7</small></h1>
+        <hr class="red-line">
+
+        <!-- 滚动播放区：缩略图自动从右向左滚动 -->
+        <div class="strip" id="strip">
+            <div class="track" id="track"></div>
+        </div>
+
+        <!-- 上/下一张控制按钮 -->
+        <div class="controls">
+            <button id="prev" title="上一张">◀</button>
+            <span class="status" id="status">● 自动播放中</span>
+            <button id="next" title="下一张">▶</button>
+        </div>
+
+        <!-- 下方大图展示区：跟随滚动播放同步切换 -->
+        <div class="big-wrap" id="bigWrap">
+            <img id="bigImage" alt="大图预览">
+        </div>
+        <p class="caption" id="caption">T1</p>
+    </div>
+
+    <script>
+        // ======== 图片数据（mycode 文件夹里的 T1 - T7） ========
+        const imgData = [
+            { src: "t1.jpg", label: "T1" },
+            { src: "t2.jpg", label: "T2" },
+            { src: "t3.jpg", label: "T3" },
+            { src: "t4.jpg", label: "T4" },
+            { src: "t5.jpg", label: "T5" },
+            { src: "t6.jpg", label: "T6" },
+            { src: "t7.jpg", label: "T7" },
+        ];
+        const N = imgData.length;
+
+        const track = document.getElementById("track");
+        const strip = document.getElementById("strip");
+        const bigWrap = document.getElementById("bigWrap");
+        const bigImage = document.getElementById("bigImage");
+        const caption = document.getElementById("caption");
+        const statusEl = document.getElementById("status");
+
+        // 生成缩略图：放两份，实现无缝循环滚动
+        const thumbs = [];
+        for (let r = 0; r < 2; r++) {
+            imgData.forEach((item, i) => {
+                const div = document.createElement("div");
+                div.className = "thumb";
+                div.dataset.index = String(i);
+                div.innerHTML = `<span>${item.label}</span><img src="${item.src}" alt="${item.label}" loading="lazy">`;
+                div.addEventListener("click", () => {
+                    jumpTo(i);
+                    startAuto();
+                });
+                track.appendChild(div);
+                thumbs.push({ el: div, i: i });
+            });
+        }
+
+        // 每个缩略图占用的步长（由实际布局计算）
+        const step = thumbs[1].el.offsetLeft - thumbs[0].el.offsetLeft;
+
+        let current = 0; // 当前大图索引 0..N-1
+        let pos = 0;     // 轨道当前位置（0..N，N 表示绕回时用到第一张的副本位置）
+        let timer = null;
+
+        // 更新缩略图高亮（两份中同索引的都要高亮）
+        function updateThumbs() {
+            thumbs.forEach(t => t.el.classList.toggle("active", t.i === current));
+        }
+
+        // 切换下方大图
+        function setBig(i) {
+            current = i;
+            bigWrap.style.opacity = 0;                    // 先淡出
+            caption.textContent = imgData[i].label;
+            setTimeout(() => {
+                bigImage.src = imgData[i].src;
+            }, 220);
+            bigImage.onload = () => { bigWrap.style.opacity = 1; }; // 加载完成淡入
+            updateThumbs();
+        }
+
+        // 轨道滑动到第 targetPos 个缩略图，并展示第 targetIdx 张大图
+        function moveTo(targetPos, targetIdx) {
+            pos = targetPos;
+            track.style.transition = "transform .6s ease";
+            track.style.transform = `translateX(${-pos * step}px)`;
+
+            // 滑到第一份结尾（targetPos === N）时，其画面与起点完全相同，
+            // 利用第二份图片瞬间把轨道"无缝"拉回起点，实现无限循环
+            if (targetPos === N) {
+                track.addEventListener("transitionend", function snap(e) {
+                    if (e.propertyName !== "transform") return;
+                    track.removeEventListener("transitionend", snap);
+                    track.style.transition = "none";
+                    track.style.transform = "translateX(0px)";
+                    void track.offsetWidth; // 强制重排，消除跳变
+                });
+            }
+            setBig(targetIdx);
+        }
+
+        // 跳转到指定的第 i 张
+        function jumpTo(i) {
+            let targetPos = i;
+            if (pos > N - 1 && i === 0) targetPos = N; // 当前在循环点附近时，点第1张也走无缝路径
+            moveTo(targetPos, i);
+        }
+
+        // 自动播放：下一张
+        function nextAuto() {
+            const nextIdx = (current + 1) % N;
+            const targetPos = nextIdx === 0 ? N : nextIdx; // 绕回时使用副本位置实现无缝
+            moveTo(targetPos, nextIdx);
+        }
+
+        // 上一张
+        function prevAuto() {
+            const prevIdx = (current - 1 + N) % N;
+            moveTo(prevIdx, prevIdx);
+        }
+
+        function startAuto() {
+            if (timer) clearInterval(timer);
+            timer = setInterval(nextAuto, 2600);
+            statusEl.textContent = "● 自动播放中";
+        }
+
+        function stopAuto() {
+            clearInterval(timer);
+            timer = null;
+            statusEl.textContent = "❚❚ 已暂停";
+        }
+
+        // 事件绑定
+        document.getElementById("next").addEventListener("click", () => { stopAuto(); nextAuto(); startAuto(); });
+        document.getElementById("prev").addEventListener("click", () => { stopAuto(); prevAuto(); startAuto(); });
+
+        // 鼠标悬停时暂停滚动，移开后恢复
+        strip.addEventListener("mouseenter", stopAuto);
+        strip.addEventListener("mouseleave", startAuto);
+
+        // 初始化：默认显示第 1 张
+        setBig(0);
+        startAuto();
+    </script>
+
+</body>
+</html>

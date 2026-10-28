@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>留言板 - 科技工作者建言</title>
+<style>
+/* ==================================================================
+   1. 全局样式
+================================================================== */
+body {
+    font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+    font-size: 14px;
+    background-color: #f0f5fb;              /* 页面淡蓝底色 */
+}
+
+/* ==================================================================
+   2. 大容器（DIV）：固定宽度、居中、淡蓝色边框、白色背景
+================================================================== */
+.container {
+    width: 800px;                           /* 固定宽度 */
+    margin: 20px auto;                      /* 上下留白 + 左右居中 */
+    border: 1px solid #a2c3e0;              /* 淡蓝色边框 */
+    padding: 22px;                          /* 适当内边距 */
+    background-color: #ffffff;              /* 白色背景 */
+}
+
+/* ==================================================================
+   3. 顶部 Header（DIV）：左大标题 + 右小文字，同一行左右对齐
+================================================================== */
+.header {
+    padding: 6px 0 12px;
+    border-bottom: 1px solid #a2c3e0;       /* 与整体边框呼应 */
+    overflow: hidden;                       /* 清除浮动造成的影响 */
+}
+.header h1 {
+    float: left;                            /* 靠左：大号深蓝色标题 */
+    margin: 0;
+    font-size: 28px;
+    color: #1a2f7a;                         /* 深蓝色 */
+    letter-spacing: 2px;
+}
+.header p {
+    float: right;                           /* 靠右：小号蓝色文字 */
+    margin: 10px 0 0 0;
+    font-size: 14px;
+    color: #2f5f9e;                         /* 蓝色 */
+}
+
+/* ==================================================================
+   4. 表单主体（表格排版）
+================================================================== */
+form.msg-form {
+    margin-top: 16px;
+    background-color: #f5f8fb;              /* 极浅蓝色表单背景 */
+    border: 1px solid #c6d8ef;
+    padding: 14px 22px;
+}
+
+/* 表格：合并边框，保证对齐工整 */
+table.form-table {
+    width: 100%;
+    border-collapse: collapse;              /* 合并单元格边框 */
+}
+table.form-table td {
+    padding: 9px 10px;                      /* 单元格内边距 */
+    vertical-align: middle;
+}
+
+/* 表格顶部：红色小字标题行 */
+td.title {
+    text-align: left;
+    font-size: 14px;
+    font-weight: bold;
+    color: #cc0000;                         /* 红色 */
+}
+
+/* 左侧标签单元格：右对齐、固定宽度 */
+td.label {
+    width: 110px;
+    text-align: right;                      /* 标签文字右对齐 */
+    color: #333333;
+    padding-right: 10px;
+}
+
+/* 右侧输入单元格：左对齐 */
+td.field {
+    text-align: left;
+}
+/* ---- 输入控件：统一的细微灰色边框 ---- */
+input[type="text"], select, textarea {
+    font-size: 14px;
+    padding: 4px 6px;
+    border: 1px solid #bdbdbd;              /* 细微灰色边框 */
+    background-color: #ffffff;
+}
+input[type="text"]:focus, select:focus, textarea:focus {
+    border-color: #5d86b8;                  /* 聚焦时加深边框，便于定位 */
+    outline: none;
+}
+
+/* ==================================================================
+   5. 按钮与备注说明
+================================================================== */
+.btn-area {
+    text-align: center;                     /* 按钮居中 */
+    margin-top: 6px;
+}
+input[type="submit"], input[type="reset"] {
+    width: 92px;
+    height: 32px;
+    font-size: 15px;
+    letter-spacing: 6px;                    /* 拉开“提 交”两字间距 */
+    border: 1px solid #8fb0d0;
+    background-color: #d8e4f2;
+    cursor: pointer;
+    margin: 0 14px;
+}
+input[type="submit"]:hover, input[type="reset"]:hover {
+    background-color: #c0d4ec;              /* 轻微的悬停效果 */
+    border-color: #6f94c0;
+}
+
+/* 备注：蓝色文字、居中 */
+.note {
+    text-align: center;                     /* 居中 */
+    font-size: 12px;
+    color: #2f5f9e;                         /* 蓝色文字 */
+    line-height: 1.8;
+    margin-top: 6px;
+}
+
+/* ==================================================================
+   6. 底部声明
+================================================================== */
+.footer {
+    margin-top: 14px;
+    font-size: 12px;                        /* 较小字体 */
+    color: #556677;
+    line-height: 1.9;
+}
+.footer ul {
+    margin: 0;
+    padding-left: 26px;                     /* 保留默认实心圆点项目符号 */
+}
+</style>
+</head>
+<body>
+<!-- ========== 大容器：固定宽度、居中、淡蓝色边框、白色背景 ========== -->
+<div class="container">
+
+    <!-- ========== 顶部 Header：同一行左右对齐 ========== -->
+    <div class="header">
+        <h1>留言板</h1>
+        <p>科技工作者建言</p>
+    </div>
+
+    <!-- ========== 表单主体（表格排版） ========== -->
+    <form class="msg-form" action="#" method="post">
+        <table class="form-table">
+            <!-- 表格顶部一行：红色小字“发表留言” -->
+            <tr>
+                <td colspan="2" class="title">发表留言</td>
+            </tr>
+            <!-- 第1行：姓 名 -->
+            <tr>
+                <td class="label"><label for="name">姓 名：</label></td>
+                <td class="field">
+                    <input type="text" id="name" name="name" size="32" maxlength="20" placeholder="请输入您的姓名">
+                </td>
+            </tr>
+            <!-- 第2行：电子邮件 -->
+            <tr>
+                <td class="label"><label for="email">电子邮件：</label></td>
+                <td class="field">
+                    <input type="text" id="email" name="email" size="32" maxlength="40" placeholder="请输入您的电子邮件">
+                </td>
+            </tr>
+<!-- 第3行：分 类（纯文本 + 单选 + 下拉菜单） -->
+            <tr>
+                <td class="label">分 类：</td>
+                <td class="field">
+                    科技工作者建言
+                    <input type="radio" id="public" name="secret" value="0" checked>
+                    <label for="public">不保密</label>
+                    <input type="radio" id="private" name="secret" value="1">
+                    <label for="private">保密</label>
+                    &nbsp;&nbsp;&nbsp;留言类型：
+                    <select name="subject">
+                        <option value="suggest">科技建言</option>
+                        <option value="consult">咨询</option>
+                        <option value="praise">表扬</option>
+                        <option value="critic">意见</option>
+                        <option value="other">其他留言</option>
+                    </select>
+                </td>
+            </tr>
+            <!-- 第4行：留 言（多行文本域） -->
+            <tr>
+                <td class="label"><label for="content">留 言：</label></td>
+                <td class="field">
+                    <textarea id="content" name="content" rows="6" cols="52" placeholder="请输入您的留言内容"></textarea>
+                </td>
+            </tr>
+        </table>
+<!-- 按钮组：居中放置 [提交] [清空] -->
+            <div class="btn-area">
+                <input type="submit" value="提交">
+                <input type="reset" value="清空">
+            </div>
+
+            <!-- 蓝色备注文字：居中 -->
+            <p class="note">注：如果您的留言不便公开，请选择“保密”选项，提交后可凭系统反馈给您的留言编号、查询密码和您的姓名查询回复。</p>
+    </form>
+
+    <!-- ========== 底部声明：无序列表（实心圆点项目符号） ========== -->
+    <div class="footer">
+        <ul>
+            <li>请遵守国家有关法律、法规，尊重网上道德，承担一切因您的行为而直接或间接引起的法律责任。</li>
+            <li>本网站拥有管理笔名和留言的一切权利。</li>
+        </ul>
+    </div>
+
+</div>
+</body>
+</html>

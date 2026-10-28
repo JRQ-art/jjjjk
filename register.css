@@ -1,0 +1,234 @@
+/* ============================================
+   全局样式重置
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================
+   页面整体：纯白背景 + 内容居中
+   ============================================ */
+body {
+    display: flex;
+    justify-content: center;      /* 水平居中 */
+    min-height: 100vh;
+    padding: 40px 20px;
+    background-color: #ffffff;    /* 纯白背景 */
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: #333333;
+}
+
+/* 表单容器：margin:auto 实现水平垂直居中（内容超高时可正常滚动，不会裁剪顶部） */
+.container {
+    margin: auto;
+    width: 620px;
+    max-width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 40px 48px 36px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* ============================================
+   顶部标题：字号较大且居中
+   ============================================ */
+.title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #333333;
+    margin-bottom: 36px;
+}
+
+/* ============================================
+   表单行：左右两列 Flexbox 布局
+   左侧标签固定宽度并右对齐，右侧控件左对齐
+   ============================================ */
+.form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;          /* 行间垂直间距（15px-20px 区间内） */
+}
+
+/* 多行控件（textarea）所在行：让标签与首行文字对齐 */
+.form-row.align-top {
+    align-items: flex-start;
+}
+.form-row.align-top .label {
+    padding-top: 9px;
+}
+
+/* 左侧标签：固定宽度 + 右对齐 */
+.label {
+    flex: 0 0 120px;              /* 固定宽度 120px，不被压缩 */
+    text-align: right;
+    padding-right: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333333;
+}
+
+/* 右侧控件容器：占据剩余空间，左对齐 */
+.control {
+    flex: 1;
+}
+
+/* ============================================
+   统一输入控件样式（text / password / date / select / textarea）
+   ============================================ */
+.control input[type="text"],
+.control input[type="password"],
+.control input[type="date"],
+.control select,
+.control textarea {
+    width: 100%;
+    height: 38px;
+    padding: 0 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #333333;
+    background-color: #ffffff;
+    border: 1px solid #d9d9d9;    /* 浅灰色边框 */
+    border-radius: 6px;           /* 圆角 */
+    outline: none;                /* 去掉浏览器默认描边，改用自定义 focus 效果 */
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* 聚焦时的边框高亮效果 */
+.control input[type="text"]:focus,
+.control input[type="password"]:focus,
+.control input[type="date"]:focus,
+.control select:focus,
+.control textarea:focus {
+    border-color: #4a90e2;                            /* 高亮蓝色边框 */
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);   /* 柔和光晕 */
+}
+
+/* 多行文本框：固定高度 100px，允许调整大小 */
+.control textarea {
+    height: 100px;
+    padding: 8px 10px;
+    line-height: 1.6;
+    resize: vertical;             /* 允许用户垂直调整大小 */
+}
+
+/* ============================================
+   单选 / 复选：水平排列并保持间距
+   ============================================ */
+.radio-group,
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 26px;                    /* 选项之间的间距 */
+}
+
+.radio-group label,
+.checkbox-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.radio-group input[type="radio"],
+.checkbox-group input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #4a90e2;        /* 现代浏览器原生选中配色 */
+    cursor: pointer;
+}
+
+/* ============================================
+   颜色选择器
+   ============================================ */
+.control input[type="color"] {
+    width: 60px;
+    height: 38px;
+    padding: 2px;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+/* ============================================
+   幸运数字：比常规输入框更短的宽度
+   ============================================ */
+.control input.short-input {
+    width: 100px;                 /* 覆盖通用 100% 宽度 */
+}
+
+/* ============================================
+   文件上传控件（单独放置，避免与提交按钮重叠）
+   ============================================ */
+.control input[type="file"] {
+    font-size: 14px;
+    color: #555555;
+    cursor: pointer;
+}
+
+/* ============================================
+   提交按钮：位于表单底部并居中
+   ============================================ */
+.submit-row {
+    justify-content: center;      /* 按钮水平居中 */
+    margin-top: 28px;
+    margin-bottom: 0;
+}
+
+.submit-btn {
+    width: 180px;
+    height: 42px;
+    padding-left: 6px;            /* 补偿字间距造成的偏移，保证文字居中 */
+    border: none;
+    border-radius: 6px;
+    background-color: #4a90e2;
+    color: #ffffff;
+    font-size: 16px;
+    font-family: inherit;
+    letter-spacing: 6px;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.submit-btn:hover {
+    background-color: #3a7fd6;
+}
+
+.submit-btn:active {
+    background-color: #2f6cb8;
+}
+
+/* ============================================
+   响应式：小屏设备改为上下堆叠
+   ============================================ */
+@media (max-width: 640px) {
+    .container {
+        padding: 28px 20px 24px;
+    }
+
+    .form-row {
+        flex-direction: column;   /* 标签与控件上下排列 */
+        align-items: flex-start;
+        gap: 6px;
+        margin-bottom: 16px;
+    }
+
+    .label {
+        flex: none;
+        width: auto;              /* 标签宽度自适应 */
+        text-align: left;
+        padding-right: 0;
+    }
+
+    .form-row.align-top .label {
+        padding-top: 0;
+    }
+}

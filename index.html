@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="赛博朋克风格的成都文化旅游宣传网站——蜀韵·成都">
+  <title>蜀韵·成都 | CYBER CHENGDU — 首页</title>
+  <!-- 引入赛博朋克风格西文字体 Orbitron（英文/数字）与中文黑体 Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+  <!-- 五个页面共用的外部样式表（结构与样式完全分离） -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ==================== 公共页头（首页） ==================== -->
+  <header class="site-header">
+    <!-- Logo + 站名（左）data-text 供故障艺术效果读取 -->
+    <a href="index.html" class="logo glitch" data-text="蜀韵·成都">蜀韵·成都</a>
+    <!-- 主导航（右）：class="active" 即为当前页，高亮发光 -->
+    <nav class="nav">
+      <a href="index.html" class="nav-link active">首页</a>
+      <a href="food.html" class="nav-link">美食</a>
+      <a href="sights.html" class="nav-link">景点</a>
+      <a href="culture.html" class="nav-link">文化</a>
+      <a href="travel.html" class="nav-link">攻略</a>
+    </nav>
+  </header>
+
+  <!-- ==================== 首页主体 ==================== -->
+  <main>
+    <!-- ① Banner 全屏轮播区：占满 100vh，纯 CSS 动画三图自动切换 -->
+    <section class="banner">
+      <div class="carousel">
+        <!-- 第一张轮播图 -->
+        <div class="slide slide-1">
+          <img src="https://picsum.photos/1920/1080?random=100" alt="未来感成都夜景">
+          <div class="slide-text">
+            <h1 class="glitch neon" data-text="蜀韵·成都">蜀韵·成都</h1>
+            <p class="slide-sub">未来之城 · 蓉城霓虹</p>
+          </div>
+        </div>
+        <!-- 第二张轮播图 -->
+        <div class="slide slide-2">
+          <img src="https://picsum.photos/1920/1080?random=200" alt="天府大道霓虹夜景">
+          <div class="slide-text">
+            <h1 class="glitch neon-pink" data-text="天府之心">天府之心</h1>
+            <p class="slide-sub">CYBER 2049 · CHENGDU</p>
+          </div>
+        </div>
+        <!-- 第三张轮播图 -->
+        <div class="slide slide-3">
+          <img src="https://picsum.photos/1920/1080?random=300" alt="赛博风格宽窄巷子">
+          <div class="slide-text">
+            <h1 class="glitch neon-yellow" data-text="梦回锦官城">梦回锦官城</h1>
+            <p class="slide-sub">千年文明 · 未来回响</p>
+          </div>
+        </div>
+      </div>
+      <!-- 向下滚动提示 -->
+      <div class="scroll-hint">▼ SCROLL</div>
+    </section>
+
+    <!-- ② 视频区域：成都城市宣传片（支持本地 MP4 或网页 iframe 嵌入） -->
+    <section class="video-section container">
+      <h2 class="section-title neon">城市印象 · CITY FILM</h2>
+      <div class="video-box">
+        <!-- 方案 A：本地 MP4（如已下载视频，请取消下方 <video> 注释，并注释掉 iframe） -->
+        <!--
+        <video controls poster="https://picsum.photos/1280/720?random=400" width="100%">
+          <source src="videos/chengdu-aerial.mp4" type="video/mp4">
+          您的浏览器不支持 video 标签，请升级浏览器后观看《蜀韵·成都》城市宣传片。
+        </video>
+        -->
+
+        <!-- 方案 B：网页 iframe 嵌入（Bilibili / YouTube / 西瓜视频 等）
+             当前嵌入：四川省文化和旅游厅官网素材 —— 四川成都旅游宣传片（Bilibili BV1ys411a7Pi）
+             如需替换为峨眉山视频，请将下方 bvid 替换为峨眉山官方视频的 BV 号，
+             或取消上方 <video> 注释并使用爱给网下载的峨眉山 MP4 文件。 -->
+        <div class="video-embed">
+          <iframe
+            src="https://player.bilibili.com/player.html?bvid=BV1ys411a7Pi&high_quality=1&danmaku=0"
+            frameborder="0"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <p class="video-tip">▶ 当前播放：四川成都旅游宣传片（四川省文化和旅游厅授权素材，Bilibili 嵌入）。
+           如需切换为峨眉山宣传片：
+           ① 访问峨眉山官网 https://chinaemei.com 获取《峨眉山·天下之秀》宣传片；
+           ② 或至爱给网 https://www.aigei.com 下载《云上金顶 天下峨眉–峨眉山旅游宣传片》MP4，
+              放入 videos/ 文件夹并取消上方 <video> 注释。</p>
+      </div>
+    </section>
+
+    <!-- ③ 成都文字简介（约百字，科技感排版） -->
+    <section class="intro">
+      <h2 class="section-title neon-pink">蓉城印象 · ABOUT</h2>
+      <p>
+        成都，古称<span class="intro-key">锦官城</span>，是巴蜀文明的璀璨明珠，
+        也是名扬全球的“<span class="intro-key">公园城市</span>”。三千年的烟火气
+        与赛博霓虹在此交汇：宽窄巷子的盖碗茶、九眼桥的微光、天府大道的车流，
+        共同谱写成一座<span class="intro-key">未来感与烟火气并存</span>的东方
+        幻想之城，正以开放的姿态，迎接每一位深夜到访的旅人。
+      </p>
+    </section>
+  </main>
+
+  <!-- ==================== 公共页尾 ==================== -->
+  <footer class="site-footer">
+    <p>© 2026 蜀韵·成都 · CYBER CHENGDU | 版权所有</p>
+    <p class="footer-deco">NEON CITY · WIRED · 霓虹幻境 · NIGHT SCENE ACTIVE</p>
+  </footer>
+</body>
+</html>
