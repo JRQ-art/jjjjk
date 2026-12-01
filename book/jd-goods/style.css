@@ -1,0 +1,157 @@
+/* ============================================================
+   京东商品导购页面 - 样式表
+   采用 CSS 变量、BEM 命名、CSS Grid/Flexbox 布局
+   ============================================================ */
+
+/* CSS 重置：清除所有元素的默认外边距、内边距，并启用 border-box 模型，
+   确保边框和内边距包含在设定宽高内，不会撑破容器尺寸 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 根字体与背景设置 */
+html {
+  font-size: 16px;
+  background-color: #f5f5f5;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color: #333;
+  /* 使用 Flexbox 使页面内容在浏览器窗口中垂直水平绝对居中 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   CSS 自定义变量：统一管理颜色、尺寸等设计令牌
+   ============================================================ */
+:root {
+  /* 主品牌色：淡紫色 */
+  --primary-color: #9966cc;
+  /* 辅助边框色（hover 状态） */
+  --border-hover-color: #9999cc;
+  /* 价格醒目红色 */
+  --price-color: #e33333;
+  /* 促销标签灰色 */
+  --tag-color: #999;
+  /* 卡片阴影色 */
+  --shadow-color: #ccc;
+  /* 容器背景色 */
+  --container-bg: #ffffff;
+  /* 卡片边框宽度 */
+  --card-border-width: 10px;
+  /* 卡片圆角 */
+  --card-radius: 8px;
+  /* 容器圆角 */
+  --container-radius: 15px;
+  /* 网格间距 */
+  --grid-gap: 15px;
+}
+
+/* ============================================================
+   外层导购容器
+   尺寸严格限定 740px × 620px，圆角 15px，居中显示
+   ============================================================ */
+.goods-container {
+  width: 740px;
+  height: 620px;
+  background-color: var(--container-bg);
+  border-radius: var(--container-radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+  /* 因为 box-sizing: border-box，内边距和边框不会导致总宽高超过 740×620 */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 页面主标题样式 */
+.goods-container__title {
+  margin-bottom: 20px;
+  font-size: 1.75rem;
+  color: var(--primary-color);
+  text-align: center;
+}
+
+/* ============================================================
+   商品列表：CSS Grid 3列 × 2行，gap 15px
+   ============================================================ */
+.goods-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: var(--grid-gap);
+  width: 100%;
+  height: calc(100% - 60px); /* 扣除标题占用的空间 */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ============================================================
+   商品卡片核心盒模型
+   边框 10px groove #9966cc，阴影 #ccc
+   hover 时边框变为 dashed #9999cc，平滑过渡
+   ============================================================ */
+.goods-card {
+  border: var(--card-border-width) groove var(--primary-color);
+  border-radius: var(--card-radius);
+  box-shadow: 0 2px 6px var(--shadow-color);
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  gap: 8px;
+  transition: border-color 0.3s ease, border-style 0.3s ease, box-shadow 0.3s ease;
+  /* 确保卡片内容不超出 */
+  overflow: hidden;
+}
+
+.goods-card:hover {
+  border-color: var(--border-hover-color);
+  border-style: dashed;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 商品图片：居中显示，占位图方便替换 */
+.goods-card__image {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+  background-color: #f0f0f0;
+}
+
+/* 商品标题：居中，字号稍大，黑色 */
+.goods-card__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #000;
+  text-align: center;
+  margin: 0;
+}
+
+/* 促销标签：居中，字号较小，灰色 */
+.goods-card__tag {
+  font-size: 0.85rem;
+  color: var(--tag-color);
+  text-align: center;
+  margin: 0;
+}
+
+/* 价格标签：居中，加粗，醒目红色 */
+.goods-card__price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--price-color);
+  text-align: center;
+  margin: 0;
+}

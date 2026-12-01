@@ -1,115 +1,174 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="赛博朋克风格的成都文化旅游宣传网站——蜀韵·成都">
-  <title>蜀韵·成都 | CYBER CHENGDU — 首页</title>
-  <!-- 引入赛博朋克风格西文字体 Orbitron（英文/数字）与中文黑体 Noto Sans SC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
-  <!-- 五个页面共用的外部样式表（结构与样式完全分离） -->
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安逸成都 · 成都文旅宣传</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Banner 背景图占位（内联，方便直接看到效果） */
+        .banner__slide { background-image: var(--slide-bg); }
+    </style>
 </head>
 <body>
-  <!-- ==================== 公共页头（首页） ==================== -->
-  <header class="site-header">
-    <!-- Logo + 站名（左）data-text 供故障艺术效果读取 -->
-    <a href="index.html" class="logo glitch" data-text="蜀韵·成都">蜀韵·成都</a>
-    <!-- 主导航（右）：class="active" 即为当前页，高亮发光 -->
-    <nav class="nav">
-      <a href="index.html" class="nav-link active">首页</a>
-      <a href="food.html" class="nav-link">美食</a>
-      <a href="sights.html" class="nav-link">景点</a>
-      <a href="culture.html" class="nav-link">文化</a>
-      <a href="travel.html" class="nav-link">攻略</a>
+
+    <!-- 两侧固定悬浮广告 -->
+    <div class="float-ad float-ad--left" aria-label="左侧悬浮广告">
+        成都文旅<br>独家优惠
+    </div>
+    <div class="float-ad float-ad--right" aria-label="右侧悬浮广告">
+        熊猫基地<br>限时预订
+    </div>
+
+    <!-- 顶部导航栏（固定定位） -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <!-- 左侧 Logo -->
+                <a href="#" class="nav__logo">
+                    <span class="logo-mark">成</span>
+                    <span class="logo-text">安逸成都</span>
+                </a>
+
+                <!-- 中间横向导航菜单 -->
+                <ul class="nav__menu">
+                    <li><a href="#" class="nav__link">首页</a></li>
+                    <li><a href="#spots" class="nav__link">景点</a></li>
+                    <li><a href="#foods" class="nav__link">美食</a></li>
+                    <li><a href="#" class="nav__link">住宿</a></li>
+                    <li><a href="#" class="nav__link">攻略</a></li>
+                </ul>
+
+                <!-- 右侧操作区：搜索框 + 更多 -->
+                <div class="nav__actions">
+                    <div class="search-box">
+                        <label class="search-label" for="site-search">搜索景点</label>
+                        <input type="search" id="site-search" class="search__input" placeholder="搜索景点、美食...">
+                        <button type="button" class="search__btn" aria-label="搜索">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <button type="button" class="nav__more" aria-label="更多">≡</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 吸顶分类栏（粘性定位） -->
+    <nav class="category-bar" id="categoryBar">
+        <div class="container">
+            <a href="#" class="category-link category-link--active">全部</a>
+            <a href="#spots" class="category-link">景点推荐</a>
+            <a href="#foods" class="category-link">美食推荐</a>
+            <a href="#" class="category-link">文化遗产</a>
+            <a href="#" class="category-link">自然风光</a>
+        </div>
     </nav>
-  </header>
 
-  <!-- ==================== 首页主体 ==================== -->
-  <main>
-    <!-- ① Banner 全屏轮播区：占满 100vh，纯 CSS 动画三图自动切换 -->
-    <section class="banner">
-      <div class="carousel">
-        <!-- 第一张轮播图 -->
-        <div class="slide slide-1">
-          <img src="https://picsum.photos/1920/1080?random=100" alt="未来感成都夜景">
-          <div class="slide-text">
-            <h1 class="glitch neon" data-text="蜀韵·成都">蜀韵·成都</h1>
-            <p class="slide-sub">未来之城 · 蓉城霓虹</p>
-          </div>
+    <!-- Banner 轮播区 -->
+    <section class="banner" aria-label="成都风光轮播">
+        <div class="banner__slides">
+            <div class="banner__slide banner__slide--active" style="--slide-bg: url('https://via.placeholder.com/1200x460/008B74/FFFFFF?text=宽窄巷子');"></div>
+            <div class="banner__slide" style="--slide-bg: url('https://via.placeholder.com/1200x460/008B74/FFFFFF?text=大熊猫基地');"></div>
+            <div class="banner__slide" style="--slide-bg: url('https://via.placeholder.com/1200x460/F27C38/FFFFFF?text=锦里古街');"></div>
+            <div class="banner__slide" style="--slide-bg: url('https://via.placeholder.com/1200x460/008B74/FFFFFF?text=成都人民公园');"></div>
         </div>
-        <!-- 第二张轮播图 -->
-        <div class="slide slide-2">
-          <img src="https://picsum.photos/1920/1080?random=200" alt="天府大道霓虹夜景">
-          <div class="slide-text">
-            <h1 class="glitch neon-pink" data-text="天府之心">天府之心</h1>
-            <p class="slide-sub">CYBER 2049 · CHENGDU</p>
-          </div>
+
+        <div class="banner__content">
+            <h1 class="banner__title">安逸成都</h1>
+            <p class="banner__subtitle">慢生活 · 快风光 · 来成都，体验不一样的烟火气</p>
+            <div class="banner__actions">
+                <a href="#spots" class="btn btn--primary">探索景点</a>
+                <a href="#foods" class="btn btn--outline">品味美食</a>
+            </div>
         </div>
-        <!-- 第三张轮播图 -->
-        <div class="slide slide-3">
-          <img src="https://picsum.photos/1920/1080?random=300" alt="赛博风格宽窄巷子">
-          <div class="slide-text">
-            <h1 class="glitch neon-yellow" data-text="梦回锦官城">梦回锦官城</h1>
-            <p class="slide-sub">千年文明 · 未来回响</p>
-          </div>
+
+        <button class="banner__btn banner__btn--prev" aria-label="上一张">‹</button>
+        <button class="banner__btn banner__btn--next" aria-label="下一张">›</button>
+
+        <div class="banner__dots" aria-label="轮播指示器">
+            <button class="dot dot--active" aria-label="第1张幻灯片"></button>
+            <button class="dot" aria-label="第2张幻灯片"></button>
+            <button class="dot" aria-label="第3张幻灯片"></button>
+            <button class="dot" aria-label="第4张幻灯片"></button>
         </div>
-      </div>
-      <!-- 向下滚动提示 -->
-      <div class="scroll-hint">▼ SCROLL</div>
     </section>
 
-    <!-- ② 视频区域：成都城市宣传片（支持本地 MP4 或网页 iframe 嵌入） -->
-    <section class="video-section container">
-      <h2 class="section-title neon">城市印象 · CITY FILM</h2>
-      <div class="video-box">
-        <!-- 方案 A：本地 MP4（如已下载视频，请取消下方 <video> 注释，并注释掉 iframe） -->
-        <!--
-        <video controls poster="https://picsum.photos/1280/720?random=400" width="100%">
-          <source src="videos/chengdu-aerial.mp4" type="video/mp4">
-          您的浏览器不支持 video 标签，请升级浏览器后观看《蜀韵·成都》城市宣传片。
-        </video>
-        -->
-
-        <!-- 方案 B：网页 iframe 嵌入（Bilibili / YouTube / 西瓜视频 等）
-             当前嵌入：四川省文化和旅游厅官网素材 —— 四川成都旅游宣传片（Bilibili BV1ys411a7Pi）
-             如需替换为峨眉山视频，请将下方 bvid 替换为峨眉山官方视频的 BV 号，
-             或取消上方 <video> 注释并使用爱给网下载的峨眉山 MP4 文件。 -->
-        <div class="video-embed">
-          <iframe
-            src="https://player.bilibili.com/player.html?bvid=BV1ys411a7Pi&high_quality=1&danmaku=0"
-            frameborder="0"
-            allowfullscreen
-            loading="lazy">
-          </iframe>
+    <!-- 景点推荐 -->
+    <section class="spots" id="spots" aria-label="成都景点推荐">
+        <div class="container">
+            <div class="section__header">
+                <h2 class="section-title">景点推荐</h2>
+                <a href="#" class="section__more">查看更多 ></a>
+            </div>
+            <div class="card-list" id="spotsGrid">
+                <!-- 景点卡片由 script.js 随机生成并渲染 -->
+            </div>
         </div>
-        <p class="video-tip">▶ 当前播放：四川成都旅游宣传片（四川省文化和旅游厅授权素材，Bilibili 嵌入）。
-           如需切换为峨眉山宣传片：
-           ① 访问峨眉山官网 https://chinaemei.com 获取《峨眉山·天下之秀》宣传片；
-           ② 或至爱给网 https://www.aigei.com 下载《云上金顶 天下峨眉–峨眉山旅游宣传片》MP4，
-              放入 videos/ 文件夹并取消上方 <video> 注释。</p>
-      </div>
     </section>
 
-    <!-- ③ 成都文字简介（约百字，科技感排版） -->
-    <section class="intro">
-      <h2 class="section-title neon-pink">蓉城印象 · ABOUT</h2>
-      <p>
-        成都，古称<span class="intro-key">锦官城</span>，是巴蜀文明的璀璨明珠，
-        也是名扬全球的“<span class="intro-key">公园城市</span>”。三千年的烟火气
-        与赛博霓虹在此交汇：宽窄巷子的盖碗茶、九眼桥的微光、天府大道的车流，
-        共同谱写成一座<span class="intro-key">未来感与烟火气并存</span>的东方
-        幻想之城，正以开放的姿态，迎接每一位深夜到访的旅人。
-      </p>
+    <!-- 美食推荐 -->
+    <section class="foods" id="foods" aria-label="成都美食推荐">
+        <div class="container">
+            <div class="section__header">
+                <h2 class="section-title">美食推荐</h2>
+                <a href="#" class="section__more">查看更多 ></a>
+            </div>
+            <div class="card-list" id="foodsGrid">
+                <!-- 美食卡片由 script.js 随机生成并渲染 -->
+            </div>
+        </div>
     </section>
-  </main>
 
-  <!-- ==================== 公共页尾 ==================== -->
-  <footer class="site-footer">
-    <p>© 2026 蜀韵·成都 · CYBER CHENGDU | 版权所有</p>
-    <p class="footer-deco">NEON CITY · WIRED · 霓虹幻境 · NIGHT SCENE ACTIVE</p>
-  </footer>
+    <!-- 城市寄语 -->
+    <section class="city-words" aria-label="城市寄语">
+        <div class="container">
+            <div class="city-words__card">
+                <p class="city-words__text">“成都，一座让人来了不想走的城市。”</p>
+                <p class="city-words__author">—— 茶馆老板</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__cols">
+                <div class="footer__col">
+                    <h3 class="footer__col-title">联系地址</h3>
+                    <div class="footer__contact">
+                        <strong>成都文旅宣传中心</strong>
+                        四川省成都市锦江区春熙路<br>
+                        联系电话：028-8888 8888<br>
+                        服务邮箱：travel@chengdu.cn
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h3 class="footer__col-title">快捷链接</h3>
+                    <ul class="footer__links">
+                        <li><a href="#spots">景点推荐</a></li>
+                        <li><a href="#foods">美食推荐</a></li>
+                        <li><a href="#">住宿预订</a></li>
+                        <li><a href="#">旅游攻略</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h3 class="footer__col-title">官方公众号</h3>
+                    <div class="footer__qrcode">
+                        <div class="footer__qrcode-img">扫码<br>关注</div>
+                        <p style="font-size:13px; color:#666666; margin:0;">安逸成都文旅</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2024 安逸成都 · 成都文旅宣传. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,162 @@
+/* ============================================================
+   爱宠知识页面 - 样式表
+   采用 CSS 变量、BEM 命名、Flexbox 布局
+   ============================================================ */
+
+/* 基础重置：清空所有默认边距 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 根字体与页面背景 */
+html {
+  font-size: 16px;
+  background-color: #f5f5f5;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color: #333;
+  /* 使用 Flexbox 使外部大盒子在浏览器窗口中垂直水平绝对居中 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   CSS 自定义变量：统一管理主色调
+   ============================================================ */
+:root {
+  --theme-color: #bebe2c;      /* 主题色：黄绿色 */
+  --hover-color: #739311;      /* 悬停颜色：深橄榄绿 */
+  --text-color: #333;          /* 正文颜色 */
+  --border-color: #ccc;        /* 边框颜色 */
+  --shadow-color: rgba(0, 0, 0, 0.1); /* 阴影颜色 */
+}
+
+/* ============================================================
+   外部大盒子
+   尺寸：370px × 550px，圆角 15px，背景平铺，半透明阴影
+   内边距：左右各 10px（外部 370px，内部可用 350px）
+   ============================================================ */
+.pet-knowledge {
+  width: 370px;
+  height: 550px;
+  /* 背景平铺：先用占位背景色，后续可替换为真实纹理图片 */
+  background-color: #e8f5e9;
+  background-repeat: repeat;
+  /* 替换真实图片时，可取消下面这行注释并注释掉上方 background-color：
+     background-image: url('./assets/bg.png'); */
+  border-radius: 15px;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  /* 左右各留 10px padding，使内部可用宽度为 350px（box-sizing: border-box） */
+  padding: 0 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* 让标题与列表容器整体垂直居中 */
+  align-items: center;
+}
+
+/* ============================================================
+   标题样式
+   字号稍大，左侧通过 ::before 伪元素实现竖线装饰
+   ============================================================ */
+.pet-knowledge__title {
+  font-size: 1.5rem;
+  color: var(--text-color);
+  margin-bottom: 20px;
+  position: relative;
+  padding-left: 12px; /* 与左侧竖线保持一定间距 */
+}
+
+/* 左侧竖线伪元素：颜色 #bebe2c，高度与文字适配 */
+.pet-knowledge__title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 1.2em; /* 高度随文字大小自适应 */
+  background-color: var(--theme-color);
+  border-radius: 2px;
+}
+
+/* ============================================================
+   内部小盒子（列表容器）
+   尺寸：350px × 460px，白色背景，半透明阴影，在外部盒子中居中
+   ============================================================ */
+.pet-list {
+  width: 350px;
+  height: 460px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  border-radius: 8px;
+  /* 在外部 flex 容器中垂直居中 */
+  margin-top: auto;
+  margin-bottom: auto;
+  overflow: hidden;
+}
+
+/* ============================================================
+   列表与列表项
+   去除默认列表符号，行高严格设为 48px
+   ============================================================ */
+.pet-list__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  height: 100%;
+}
+
+.pet-list__item {
+  line-height: 48px; /* 严格设置行高 */
+  border-bottom: 1px dashed var(--border-color);
+  padding-left: 24px; /* 给左侧自定义图标留出空间 */
+  position: relative;
+}
+
+/* 最后一个列表项去除底部虚线 */
+.pet-list__item:last-child {
+  border-bottom: none;
+}
+
+/* 左侧自定义列表符号：小圆点，颜色使用主题色 */
+.pet-list__item::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  background-color: var(--theme-color);
+  border-radius: 50%;
+}
+
+/* ============================================================
+   超链接样式
+   颜色 #333，无下划线，字号 18px，单行溢出隐藏
+   ============================================================ */
+.pet-list__link {
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 18px;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.3s ease;
+}
+
+/* 鼠标悬停交互：加粗、颜色变更、文字阴影、平滑过渡 */
+.pet-list__link:hover {
+  font-weight: bold;
+  color: var(--hover-color);
+  text-shadow: 1px 1px 2px var(--theme-color);
+}

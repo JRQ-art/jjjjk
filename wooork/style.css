@@ -1,0 +1,622 @@
+/* ==========================================================
+   商城首页 - CSS 定位实战样式表
+   知识点来源：《CSS定位》课件
+   ========================================================== */
+
+/* CSS 变量：电商配色方案（参考小米商城 / 学成在线） */
+:root {
+    --primary-color: #ff6b6b;
+    --primary-dark: #e55a5a;
+    --secondary-color: #4834d4;
+    --accent-color: #feca57;
+    --text-dark: #333333;
+    --text-gray: #666666;
+    --text-light: #999999;
+    --bg-color: #fafafa;
+    --white: #ffffff;
+    --border-color: #eeeeee;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --container-width: 1200px;
+    --header-height: 80px;
+    --badge-hot: #ff6b6b;
+    --badge-new: #4834d4;
+}
+
+/* ==================== 基础重置 ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+    /* 为固定导航预留顶部空间，避免内容被遮挡 */
+    padding-top: var(--header-height);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* ==================== 版心居中（Standard Layout） ==================== */
+/* 页面主体内容使用标准流，版心宽度 1200px 并水平居中：margin: 0 auto */
+.container {
+    width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==================== 顶部固定导航栏（Fixed Positioning，课件第13页） ==================== */
+/* 导航栏固定定位：position: fixed，始终吸附在视口顶部，不随页面滚动 */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000; /* 确保导航在内容层之上 */
+    box-shadow: var(--shadow);
+}
+
+.site-header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary-color);
+    letter-spacing: 2px;
+}
+
+.nav {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    font-size: 16px;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color);
+}
+
+.user-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-login,
+.btn-register {
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-login {
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+}
+
+.btn-login:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-register {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-register:hover {
+    background-color: var(--primary-dark);
+}
+
+/* ==================== 轮播图区域（Relative + Absolute + z-index，课件第12/13页） ==================== */
+.banner {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+    background-color: #eee;
+    margin-bottom: 0;
+}
+
+/* 轮播图容器使用相对定位：position: relative，作为绝对定位子元素的参照物 */
+.banner-slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* 每张轮播图：绝对定位，全覆盖容器，通过 opacity 与 z-index 实现切换 */
+.banner-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+    z-index: 1;
+}
+
+.banner-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+.slide-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+}
+
+.slide-content {
+    position: relative;
+    width: var(--container-width);
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--white);
+    padding: 0 20px;
+    z-index: 3; /* 文字内容层级高于背景 */
+}
+
+.slide-title {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.slide-desc {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 24px;
+    max-width: 500px;
+}
+
+.slide-btn {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 32px;
+    background-color: var(--white);
+    color: var(--primary-color);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    width: fit-content;
+}
+
+.slide-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 左右切换按钮：绝对定位，z-index 确保在图片上方 */
+.banner-prev,
+.banner-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.3);
+    color: var(--white);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background-color 0.3s ease;
+}
+
+.banner-prev {
+    left: 30px;
+}
+
+.banner-next {
+    right: 30px;
+}
+
+.banner-prev:hover,
+.banner-next:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* 底部小圆点指示器：绝对定位，z-index 确保在图片上方 */
+.banner-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background-color: var(--white);
+    width: 14px;
+    height: 14px;
+    transform: translateY(-2px);
+}
+
+/* ==================== 吸顶分类栏（Sticky Positioning，课件第16页） ==================== */
+/* 粘性定位：position: sticky + top: 0，滚动到该区域时自动吸附在顶部 */
+.category-nav {
+    position: sticky;
+    top: var(--header-height); /* 固定导航高度，避免与导航重叠 */
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 900;
+    box-shadow: var(--shadow);
+}
+
+.category-list {
+    display: flex;
+    gap: 0;
+    font-size: 15px;
+}
+
+.category-item {
+    flex: 1;
+    text-align: center;
+    padding: 14px 0;
+    color: var(--text-dark);
+    font-weight: 500;
+    border-right: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.category-item:last-child {
+    border-right: none;
+}
+
+.category-item:hover {
+    background-color: #f5f5f5;
+    color: var(--primary-color);
+}
+
+.category-item.active {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+    background-color: #fff8f8;
+}
+
+/* ==================== 商品展示区（子绝父相，课件第12页） ==================== */
+.products {
+    padding: 60px 0;
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+.section-desc {
+    text-align: center;
+    color: var(--text-gray);
+    margin-bottom: 40px;
+    font-size: 16px;
+}
+
+/* 商品网格布局 */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+/* 商品卡片：父级使用相对定位：position: relative */
+.product-card {
+    position: relative;
+    background-color: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-color);
+}
+
+/* "HOT" / "NEW" 标签：子绝父相，绝对定位放置在卡片右上角 */
+.product-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    z-index: 5;
+}
+
+.product-card:nth-child(3n+1) .product-badge {
+    background-color: var(--badge-hot); /* HOT */
+}
+
+.product-card:nth-child(3n+2) .product-badge {
+    background-color: var(--badge-new); /* NEW */
+}
+
+.product-image {
+    height: 220px;
+    overflow: hidden;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.08);
+}
+
+.product-info {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-name {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.product-desc {
+    font-size: 14px;
+    color: var(--text-gray);
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.product-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 20px;
+    margin-top: auto;
+}
+
+.current {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.original {
+    font-size: 14px;
+    color: var(--text-light);
+    text-decoration: line-through;
+}
+
+.product-add {
+    width: 100%;
+    padding: 10px 0;
+    background-color: var(--text-dark);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.product-add:hover {
+    background-color: var(--primary-color);
+}
+
+/* ==================== 页面填充与页脚 ==================== */
+.spacer {
+    height: 200px;
+}
+
+.site-footer {
+    background-color: var(--text-dark);
+    color: var(--white);
+    padding: 40px 0;
+    margin-top: 40px;
+}
+
+.site-footer .container {
+    text-align: center;
+}
+
+.site-footer p {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+/* ==================== 两侧固定悬浮广告（Fixed Positioning，课件第14/15页） ==================== */
+/* 固定定位：position: fixed，广告固定在页面两侧，不随滚动 */
+.side-ad {
+    position: fixed;
+    top: 140px; /* 避开导航与分类栏 */
+    width: 120px;
+    z-index: 800;
+    pointer-events: none; /* 允许点击穿透至页面 */
+}
+
+/* 左侧悬浮广告：fixed 在页面左侧 */
+.side-ad-left {
+    left: 20px;
+}
+
+/* 右侧悬浮广告：应用“小算法”（课件第15页）
+   left: 50%; 定位到视口水平中心
+   margin-left: 版心宽度的一半（1200px / 2 = 600px）
+   使广告紧贴版心右侧 */
+.side-ad-right {
+    left: 50%;
+    margin-left: 600px; /* 版心宽度的一半 */
+}
+
+.ad-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    pointer-events: auto;
+}
+
+.ad-link img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+}
+
+.ad-text {
+    font-size: 12px;
+    color: var(--text-dark);
+    white-space: nowrap;
+}
+
+.ad-close {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.4);
+    color: var(--white);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+.ad-close:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* ==================== 响应式适配 ==================== */
+@media (max-width: 1200px) {
+    .container {
+        width: 100%;
+    }
+
+    .side-ad-right {
+        margin-left: calc(50vw - 600px);
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px;
+    }
+
+    .site-header {
+        height: 70px;
+    }
+
+    .nav {
+        display: none;
+    }
+
+    .banner {
+        height: 300px;
+    }
+
+    .slide-title {
+        font-size: 28px;
+    }
+
+    .category-list {
+        overflow-x: auto;
+    }
+
+    .category-item {
+        flex: none;
+        width: 110px;
+        padding: 12px 0;
+    }
+
+    .side-ad {
+        display: none;
+    }
+}
+
