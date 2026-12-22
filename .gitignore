@@ -6,3 +6,6 @@ __pycache__/
 Thumbs.db
 desktop.ini
 *.log
+
+# 独立子仓库（巴适小集，有自己的 git 仓库）
+sl/
